@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.ipynb_checkpoints/
+data/raw/
+data/private/
+results/generated/
+.DS_Store
