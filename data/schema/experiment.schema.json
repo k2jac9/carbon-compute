@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ccam.invalid/schema/experiment.schema.json",
+  "title": "CCAM experiment record",
+  "type": "object",
+  "required": ["experiment_id", "study_id", "date_utc", "operator", "material_system", "formulation", "process", "measurement", "provenance"],
+  "properties": {
+    "experiment_id": {"type": "string", "minLength": 1},
+    "study_id": {"type": "string", "minLength": 1},
+    "date_utc": {"type": "string", "format": "date-time"},
+    "operator": {"type": "string", "minLength": 1},
+    "material_system": {"type": "string"},
+    "batch_id": {"type": "string"},
+    "sample_id": {"type": "string"},
+    "formulation": {
+      "type": "object",
+      "required": ["components"],
+      "properties": {
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["material", "mass_g"],
+            "properties": {
+              "material": {"type": "string"},
+              "mass_g": {"type": "number", "exclusiveMinimum": 0},
+              "lot_id": {"type": "string"},
+              "purity_or_composition": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "total_mass_g": {"type": "number", "exclusiveMinimum": 0},
+        "volume_fraction": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "process": {
+      "type": "object",
+      "properties": {
+        "mixing_method": {"type": "string"},
+        "mixing_energy_or_speed": {"type": "string"},
+        "temperature_c": {"type": "number"},
+        "duration_s": {"type": "number", "minimum": 0},
+        "curing_or_drying": {"type": "string"},
+        "deviations": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "measurement": {
+      "type": "object",
+      "required": ["property", "value", "unit", "method"],
+      "properties": {
+        "property": {"type": "string"},
+        "value": {"type": "number"},
+        "uncertainty": {"type": "number", "minimum": 0},
+        "unit": {"type": "string"},
+        "method": {"type": "string"},
+        "instrument_id": {"type": "string"},
+        "calibration_id": {"type": "string"},
+        "geometry": {"type": "object"},
+        "environment": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["raw_data_uri", "raw_data_sha256", "analysis_version"],
+      "properties": {
+        "raw_data_uri": {"type": "string"},
+        "raw_data_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+        "analysis_version": {"type": "string"},
+        "notebook_or_script": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
