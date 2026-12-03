@@ -5,9 +5,9 @@ This is a topology sanity check, not a quantitative composite-conductivity model
 from __future__ import annotations
 
 import argparse
-from collections import deque
 import json
-from typing import Iterable
+from collections import deque
+from collections.abc import Iterable
 
 import numpy as np
 
@@ -26,10 +26,14 @@ def spans_top_to_bottom(grid: np.ndarray) -> bool:
         if r == rows - 1:
             return True
         for nr, nc in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)):
-            if 0 <= nr < rows and 0 <= nc < cols and bool(grid[nr, nc]):
-                if (nr, nc) not in visited:
-                    visited.add((nr, nc))
-                    queue.append((nr, nc))
+            if (
+                0 <= nr < rows
+                and 0 <= nc < cols
+                and bool(grid[nr, nc])
+                and (nr, nc) not in visited
+            ):
+                visited.add((nr, nc))
+                queue.append((nr, nc))
     return False
 
 
@@ -47,7 +51,6 @@ def run_trials(size: int, probability: float, trials: int, seed: int) -> dict:
         for _ in range(trials)
     )
     estimate = successes / trials
-    # Wilson interval for a binomial proportion.
     z = 1.959963984540054
     denom = 1.0 + z * z / trials
     centre = (estimate + z * z / (2.0 * trials)) / denom
